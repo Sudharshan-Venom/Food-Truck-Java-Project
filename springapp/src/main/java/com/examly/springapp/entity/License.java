@@ -1,93 +1,50 @@
+// src/main/java/com/foodtruck/entity/License.java
 package com.examly.springapp.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;
 
 @Entity
+@Table(name = "licenses")
 public class License {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String licenseNumber;
-
-    private LocalDate issuedDate;
-
-    private LocalDate validTill;
-
-    private String pdfUrl;
-
-    @OneToOne
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "application_id", nullable = false)
     private Application application;
 
-    private boolean revoked;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "vendor_id", nullable = false)
+    private User vendor;
 
-    private String revokedReason;
+    @Column(unique = true, nullable = false)
+    private String licenseNumber;
 
-    // --- Getters and Setters ---
+    @Column(nullable = false)
+    private LocalDate issueDate;
 
-    public Long getId() {
-        return id;
-    }
+    @Column(nullable = false)
+    private LocalDate expiryDate;
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    @Column(nullable = false)
+    private boolean isActive;
 
-    public String getLicenseNumber() {
-        return licenseNumber;
-    }
-
-    public void setLicenseNumber(String licenseNumber) {
-        this.licenseNumber = licenseNumber;
-    }
-
-    public LocalDate getIssuedDate() {
-        return issuedDate;
-    }
-
-    public void setIssuedDate(LocalDate issuedDate) {
-        this.issuedDate = issuedDate;
-    }
-
-    public LocalDate getValidTill() {
-        return validTill;
-    }
-
-    public void setValidTill(LocalDate validTill) {
-        this.validTill = validTill;
-    }
-
-    public String getPdfUrl() {
-        return pdfUrl;
-    }
-
-    public void setPdfUrl(String pdfUrl) {
-        this.pdfUrl = pdfUrl;
-    }
-
-    public Application getApplication() {
-        return application;
-    }
-
-    public void setApplication(Application application) {
-        this.application = application;
-    }
-
-    public boolean isRevoked() {
-        return revoked;
-    }
-
-    public void setRevoked(boolean revoked) {
-        this.revoked = revoked;
-    }
-
-    public String getRevokedReason() {
-        return revokedReason;
-    }
-
-    public void setRevokedReason(String revokedReason) {
-        this.revokedReason = revokedReason;
-    }
+    // Full Getters and Setters
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public Application getApplication() { return application; }
+    public void setApplication(Application application) { this.application = application; }
+    public User getVendor() { return vendor; }
+    public void setVendor(User vendor) { this.vendor = vendor; }
+    public String getLicenseNumber() { return licenseNumber; }
+    public void setLicenseNumber(String licenseNumber) { this.licenseNumber = licenseNumber; }
+    public LocalDate getIssueDate() { return issueDate; }
+    public void setIssueDate(LocalDate issueDate) { this.issueDate = issueDate; }
+    public LocalDate getExpiryDate() { return expiryDate; }
+    public void setExpiryDate(LocalDate expiryDate) { this.expiryDate = expiryDate; }
+    public boolean isActive() { return isActive; }
+    public void setActive(boolean active) { isActive = active; }
 }

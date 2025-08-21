@@ -1,13 +1,30 @@
 package com.examly.springapp.dto;
 
-import java.time.LocalDateTime;
+import com.examly.springapp.entity.ApplicationStatus;
+import java.time.Instant;
+import java.util.Map;
 
-public class ApplicationDTO {
+public class ApplicationDto {
 
     private Long id;
-    private String status;
     private Long vendorId;
-    private LocalDateTime submittedAt;
+    private Map<String, Object> applicationData;
+    private ApplicationStatus status;
+    private Instant submittedAt;
+    private Instant updatedAt;
+
+    // Constructors
+    public ApplicationDto() {}
+
+    public ApplicationDto(Long id, Long vendorId, Map<String, Object> applicationData,
+                          ApplicationStatus status, Instant submittedAt, Instant updatedAt) {
+        this.id = id;
+        this.vendorId = vendorId;
+        this.applicationData = applicationData;
+        this.status = status;
+        this.submittedAt = submittedAt;
+        this.updatedAt = updatedAt;
+    }
 
     // Getters and Setters
     public Long getId() {
@@ -18,14 +35,6 @@ public class ApplicationDTO {
         this.id = id;
     }
 
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
-    }
-
     public Long getVendorId() {
         return vendorId;
     }
@@ -34,11 +43,35 @@ public class ApplicationDTO {
         this.vendorId = vendorId;
     }
 
-    public LocalDateTime getSubmittedAt() {
+    public Map<String, Object> getApplicationData() {
+        return applicationData;
+    }
+
+    public void setApplicationData(Map<String, Object> applicationData) {
+        this.applicationData = applicationData;
+    }
+
+    public ApplicationStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(ApplicationStatus status) {
+        this.status = status;
+    }
+
+    public Instant getSubmittedAt() {
         return submittedAt;
     }
 
-    public void setSubmittedAt(LocalDateTime submittedAt) {
+    public void setSubmittedAt(Instant submittedAt) {
         this.submittedAt = submittedAt;
+    }
+
+    public Instant getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(Instant updatedAt) {
+        this.updatedAt = updatedAt;
     }
 }

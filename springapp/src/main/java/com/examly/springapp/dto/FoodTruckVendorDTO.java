@@ -9,7 +9,6 @@ public class FoodTruckVendorDTO {
     private String phoneNumber;
     private Long userId;
 
-    // Getters and Setters
     public int getId() {
         return id;
     }

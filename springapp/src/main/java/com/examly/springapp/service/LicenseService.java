@@ -1,98 +1,73 @@
+// src/main/java/com/foodtruck/service/LicenseService.java
 package com.examly.springapp.service;
 
-import com.examly.springapp.dto.LicenseDTO;
 import com.examly.springapp.entity.Application;
+import com.examly.springapp.entity.ApplicationStatus;
 import com.examly.springapp.entity.License;
-import com.examly.springapp.repository.ApplicationRepository;
-import com.examly.springapp.repository.LicenseRepository;
+import com.examly.springapp.entity.VendorProfile;
+import com.examly.springapp.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
-import java.util.Optional;
-import java.util.stream.Collectors;
+import java.time.LocalDate;
+import java.util.concurrent.ThreadLocalRandom;
 
 @Service
 public class LicenseService {
 
-    @Autowired
-    private LicenseRepository licenseRepository;
+    private final LicenseRepository licenseRepository;
+    private final ApplicationRepository applicationRepository;
+    private final VendorProfileRepository vendorProfileRepository;
+    private final PdfGenerationService pdfGenerationService;
 
     @Autowired
-    private ApplicationRepository applicationRepository;
-
-    public List<LicenseDTO> getAllLicenses() {
-        return licenseRepository.findAll().stream().map(this::convertToDTO).collect(Collectors.toList());
+    public LicenseService(LicenseRepository licenseRepository, ApplicationRepository applicationRepository, VendorProfileRepository vendorProfileRepository, PdfGenerationService pdfGenerationService) {
+        this.licenseRepository = licenseRepository;
+        this.applicationRepository = applicationRepository;
+        this.vendorProfileRepository = vendorProfileRepository;
+        this.pdfGenerationService = pdfGenerationService;
     }
 
-    public LicenseDTO getLicenseById(Long id) {
-        License license = licenseRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("License not found"));
-        return convertToDTO(license);
-    }
-
-    public LicenseDTO createLicense(LicenseDTO dto) {
-        License license = convertToEntity(dto);
-        return convertToDTO(licenseRepository.save(license));
-    }
-
-    public LicenseDTO updateLicense(Long id, LicenseDTO dto) {
-        License license = licenseRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("License not found"));
-
-        license.setLicenseNumber(dto.getLicenseNumber());
-        license.setIssuedDate(dto.getIssuedDate());
-        license.setValidTill(dto.getValidTill());
-        license.setPdfUrl(dto.getPdfUrl());
-        license.setRevoked(dto.isRevoked());
-        license.setRevokedReason(dto.getRevokedReason());
-
-        if (dto.getApplicationId() != null) {
-            Application app = applicationRepository.findById(dto.getApplicationId())
-                    .orElseThrow(() -> new RuntimeException("Application not found"));
-            license.setApplication(app);
+    @Transactional
+    public void issueLicenseForApplication(Long applicationId) {
+        if (licenseRepository.existsByApplicationId(applicationId)) {
+            System.out.println("License already exists for application: " + applicationId);
+            return;
         }
 
-        return convertToDTO(licenseRepository.save(license));
+        Application application = applicationRepository.findById(applicationId)
+                .orElseThrow(() -> new RuntimeException("Application not found"));
+
+        License license = new License();
+        license.setApplication(application);
+        license.setVendor(application.getVendor());
+        license.setLicenseNumber(generateUniqueLicenseNumber());
+        license.setIssueDate(LocalDate.now());
+        license.setExpiryDate(LocalDate.now().plusYears(1));
+        license.setActive(true);
+
+        licenseRepository.save(license);
+        
+        // Finalize application status
+        application.setStatus(ApplicationStatus.APPROVED);
+        applicationRepository.save(application);
     }
-
-    public void deleteLicense(Long id) {
-        licenseRepository.deleteById(id);
+    
+    public byte[] getLicensePdf(Long licenseId, Long vendorId) {
+        License license = licenseRepository.findByIdAndVendorId(licenseId, vendorId)
+                .orElseThrow(() -> new SecurityException("License not found or access denied."));
+        
+        VendorProfile profile = vendorProfileRepository.findByUserId(vendorId)
+                .orElseThrow(() -> new RuntimeException("Vendor profile not found."));
+                
+        return pdfGenerationService.generateLicensePdf(license, profile);
     }
-
-// --- Helper Methods ---
-private LicenseDTO convertToDTO(License license) {
-LicenseDTO dto = new LicenseDTO();
-dto.setId(license.getId());
-dto.setLicenseNumber(license.getLicenseNumber());
-dto.setIssuedDate(license.getIssuedDate());
-dto.setValidTill(license.getValidTill());
-dto.setPdfUrl(license.getPdfUrl());
-dto.setRevoked(license.isRevoked());
-dto.setRevokedReason(license.getRevokedReason());
-
-if (license.getApplication() != null) {
-dto.setApplicationId(license.getApplication().getId());
+    
+    private String generateUniqueLicenseNumber() {
+        int year = LocalDate.now().getYear();
+        long randomNumber = ThreadLocalRandom.current().nextLong(10000, 99999);
+        return String.format("FTL-%d-%d", year, randomNumber);
+    }
 }
 
-return dto;
-}
-
-private License convertToEntity(LicenseDTO dto) {
-License license = new License();
-license.setLicenseNumber(dto.getLicenseNumber());
-license.setIssuedDate(dto.getIssuedDate());
-license.setValidTill(dto.getValidTill());
-license.setPdfUrl(dto.getPdfUrl());
-license.setRevoked(dto.isRevoked());
-license.setRevokedReason(dto.getRevokedReason());
-
-if (dto.getApplicationId() != null) {
-Application app = applicationRepository.findById(dto.getApplicationId())
-.orElseThrow(() -> new RuntimeException("Application not found"));
-license.setApplication(app);
-}
-
-return license;
-}
-}

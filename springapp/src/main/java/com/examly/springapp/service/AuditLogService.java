@@ -5,6 +5,7 @@ import com.examly.springapp.repository.AuditLogRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -15,7 +16,7 @@ public class AuditLogService {
     private AuditLogRepository auditLogRepository;
 
     public AuditLog createAuditLog(AuditLog log) {
-        log.setTimestamp(LocalDateTime.now());
+        log.setTimestamp(Instant.now());
         return auditLogRepository.save(log);
     }
 
@@ -24,13 +25,10 @@ public class AuditLogService {
     }
 
     public List<AuditLog> getLogsByUserId(Long userId) {
-        return auditLogRepository.findByUserId(userId);
+        return auditLogRepository.findByActorId(userId);
     }
 
-    public List<AuditLog> getLogsByModule(String module) {
-        return auditLogRepository.findByModule(module);
-    }
-
+    
     public List<AuditLog> getLogsByAction(String action) {
         return auditLogRepository.findByAction(action);
     }
@@ -40,10 +38,12 @@ public class AuditLogService {
     }
 
     public List<AuditLog> getLogsByUserAndModule(Long userId, String module) {
-        return auditLogRepository.findByUserIdAndModule(userId, module);
+        return auditLogRepository.findByActorIdAndAction(userId, module);
     }
 
     public List<AuditLog> getLogsByUserActionWithinTime(Long userId, String action, LocalDateTime start, LocalDateTime end) {
-        return auditLogRepository.findByUserActionWithinTime(userId, action, start, end);
+        Instant startInstant = start.atZone(java.time.ZoneId.systemDefault()).toInstant();
+        Instant endInstant = end.atZone(java.time.ZoneId.systemDefault()).toInstant();
+        return auditLogRepository.findByActorIdAndActionAndTimestampBetween(userId, action, startInstant, endInstant);
     }
 }

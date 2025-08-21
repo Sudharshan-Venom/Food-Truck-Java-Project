@@ -1,3 +1,12 @@
+/* Define the color palette as CSS variables for easy reuse */
+:root {
+  --primary-color: #002B5B;   /* Space Cadet */
+  --secondary-color: #2B4865; /* Prussian Blue */
+  --accent-color: #256D85;    /* Teal Blue */
+  --highlight-color: #8FE3CF;  /* Magic Mint */
+}
+
+/* Basic CSS Reset and Font Styling */
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
@@ -5,6 +14,8 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-color: var(--secondary-color); /* Set a default background */
+  color: white;
 }
 
 code {

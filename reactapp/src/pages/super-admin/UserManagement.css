@@ -1,0 +1,84 @@
+.list-container {
+  background-color: var(--secondary-color);
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.list-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 1rem;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  min-width: 700px;
+  background-color: var(--primary-color);
+  border-collapse: collapse;
+}
+
+.data-table th, .data-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--secondary-color);
+}
+
+.data-table th {
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--highlight-color);
+  text-transform: uppercase;
+}
+
+.data-table td {
+  color: white;
+  font-size: 0.875rem;
+}
+
+.data-table tbody tr:hover {
+  background-color: var(--secondary-color);
+}
+
+.actions-cell {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.action-button {
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.edit-button {
+  background-color: var(--accent-color);
+  color: white;
+}
+
+.edit-button:hover {
+  background-color: var(--highlight-color);
+  color: var(--primary-color);
+}
+
+.delete-button {
+  background-color: #9B2C2C; /* A dark red */
+  color: white;
+}
+
+.delete-button:hover {
+  background-color: #E53E3E; /* A brighter red */
+}
+
+.loading-text {
+  color: var(--highlight-color);
+}

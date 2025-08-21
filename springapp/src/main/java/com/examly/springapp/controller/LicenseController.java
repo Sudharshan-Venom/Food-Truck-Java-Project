@@ -1,41 +1,39 @@
+// src/main/java/com/foodtruck/controller/LicenseController.java
 package com.examly.springapp.controller;
 
-import com.examly.springapp.dto.LicenseDTO;
+import com.examly.springapp.security.services.UserDetailsImpl;
 import com.examly.springapp.service.LicenseService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.*;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
-@RequestMapping("/licenses")
+@RequestMapping("/api/vendor/license")
+@PreAuthorize("hasRole('VENDOR')")
+@CrossOrigin(origins = "http://localhost:8081")
+
 public class LicenseController {
 
+    private final LicenseService licenseService;
+
     @Autowired
-    private LicenseService licenseService;
-
-    @GetMapping
-    public List<LicenseDTO> getAllLicenses() {
-        return licenseService.getAllLicenses();
+    public LicenseController(LicenseService licenseService) {
+        this.licenseService = licenseService;
     }
 
-    @GetMapping("/{id}")
-    public LicenseDTO getLicenseById(@PathVariable Long id) {
-        return licenseService.getLicenseById(id);
-    }
+    @GetMapping("/{licenseId}/download")
+    public ResponseEntity<byte[]> downloadLicensePdf(@PathVariable Long licenseId) {
+        UserDetailsImpl userDetails = (UserDetailsImpl) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        byte[] pdfContents = licenseService.getLicensePdf(licenseId, userDetails.getId());
 
-    @PostMapping
-    public LicenseDTO createLicense(@RequestBody LicenseDTO dto) {
-        return licenseService.createLicense(dto);
-    }
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_PDF);
+        String filename = "FoodTruckLicense-" + licenseId + ".pdf";
+        headers.setContentDisposition(ContentDisposition.attachment().filename(filename).build());
+        headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
 
-    @PutMapping("/{id}")
-    public LicenseDTO updateLicense(@PathVariable Long id, @RequestBody LicenseDTO dto) {
-        return licenseService.updateLicense(id, dto);
-    }
-
-    @DeleteMapping("/{id}")
-    public void deleteLicense(@PathVariable Long id) {
-        licenseService.deleteLicense(id);
+        return new ResponseEntity<>(pdfContents, headers, HttpStatus.OK);
     }
 }

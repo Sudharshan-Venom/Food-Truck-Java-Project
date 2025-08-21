@@ -1,10 +1,24 @@
+// src/main/java/com/foodtruck/repository/InspectionRepository.java
 package com.examly.springapp.repository;
 
 import com.examly.springapp.entity.Inspection;
+import com.examly.springapp.entity.InspectionStatus;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
 import java.util.List;
 
+
+
+
+@Repository
 public interface InspectionRepository extends JpaRepository<Inspection, Long> {
-    List<Inspection> findByApplicationId(Long applicationId);
-    List<Inspection> findByInspectorId(Long inspectorId);
+    List<Inspection> findByInspectorIdAndStatus(Long inspectorId, InspectionStatus status);
+    long countByStatus(InspectionStatus status);
+    boolean existsByApplicationId(Long id);
+        Page<Inspection> findByInspectorIdAndStatus(Long inspectorId, InspectionStatus status, Pageable pageable);
+
 }

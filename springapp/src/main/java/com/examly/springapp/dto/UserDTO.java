@@ -10,6 +10,8 @@ public class UserDTO {
     private boolean isVerified;
     private Set<String> roles;
     private LocalDateTime createdAt;
+    private String password;
+
 
     // --- Getters and Setters ---
 
@@ -60,4 +62,12 @@ public class UserDTO {
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
     }
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
 }

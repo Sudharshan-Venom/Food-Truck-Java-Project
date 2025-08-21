@@ -19,6 +19,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest(classes = SpringappApplication.class)
 @AutoConfigureMockMvc
+
 class SpringappFoodTruckVendorTests {
 
     @Autowired

@@ -1,52 +1,49 @@
 package com.examly.springapp.entity;
 
 import jakarta.persistence.*;
-import java.time.LocalDateTime;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+import java.time.Instant;
+import java.util.Map;
 
 @Entity
+@Table(name = "applications")
 public class Application {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String status; // e.g., DRAFT, SUBMITTED, UNDER_REVIEW, APPROVED, REJECTED
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "vendor_id", nullable = false)
+    private User vendor;
 
-    @ManyToOne
-    private User vendor; // FIX: vendor is a user, not another application
+    // --- THIS IS THE FIX ---
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "application_data") // Explicitly map to the correct column name
+    private Map<String, Object> applicationData;
 
-    private LocalDateTime submittedAt;
+    @Enumerated(EnumType.STRING)
+    @Column(length = 20, nullable = false)
+    private ApplicationStatus status;
 
-    // Getters and Setters
-    public Long getId() {
-        return id;
-    }
+    @Column(name = "submitted_at")
+    private Instant submittedAt;
+    
+    @Column(name = "updated_at")
+    private Instant updatedAt;
 
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
-    }
-
-    public User getVendor() {
-        return vendor;
-    }
-
-    public void setVendor(User vendor) {
-        this.vendor = vendor;
-    }
-
-    public LocalDateTime getSubmittedAt() {
-        return submittedAt;
-    }
-
-    public void setSubmittedAt(LocalDateTime submittedAt) {
-        this.submittedAt = submittedAt;
-    }
+    // Getters and Setters...
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public User getVendor() { return vendor; }
+    public void setVendor(User vendor) { this.vendor = vendor; }
+    public Map<String, Object> getApplicationData() { return applicationData; }
+    public void setApplicationData(Map<String, Object> applicationData) { this.applicationData = applicationData; }
+    public ApplicationStatus getStatus() { return status; }
+    public void setStatus(ApplicationStatus status) { this.status = status; }
+    public Instant getSubmittedAt() { return submittedAt; }
+    public void setSubmittedAt(Instant submittedAt) { this.submittedAt = submittedAt; }
+    public Instant getUpdatedAt() { return updatedAt; }
+    public void setUpdatedAt(Instant updatedAt) { this.updatedAt = updatedAt; }
 }

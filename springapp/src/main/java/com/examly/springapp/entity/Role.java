@@ -3,17 +3,17 @@ package com.examly.springapp.entity;
 import jakarta.persistence.*;
 
 @Entity
+@Table(name = "roles") // Ensure the table name is plural
 public class Role {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(unique = true)
-    private String name; // e.g., VENDOR, ADMIN, REVIEWER, INSPECTOR, SUPER_ADMIN
+    @Column(length = 20, unique = true, nullable = false)
+    private String name;
 
-    // --- Getters and Setters ---
-    
+    public Role() {}
+
     public Long getId() {
         return id;
     }
