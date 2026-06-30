@@ -1,3 +1,4 @@
+
 package com.examly.springapp.service;
 
 import com.examly.springapp.dto.ApplicationDto;
@@ -6,7 +7,6 @@ import com.examly.springapp.entity.ApplicationStatus;
 import com.examly.springapp.entity.User;
 import com.examly.springapp.repository.ApplicationRepository;
 import com.examly.springapp.repository.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,7 +21,6 @@ public class ApplicationService {
     private final ApplicationRepository applicationRepository;
     private final UserRepository userRepository;
 
-    @Autowired
     public ApplicationService(ApplicationRepository applicationRepository, UserRepository userRepository) {
         this.applicationRepository = applicationRepository;
         this.userRepository = userRepository;
@@ -43,12 +42,9 @@ public class ApplicationService {
         return convertToDto(savedApp);
     }
 
-    @Transactional(readOnly = true)
     public List<ApplicationDto> getApplicationsForVendor(Long vendorId) {
-        return applicationRepository.findByVendorIdOrderBySubmittedAtDesc(vendorId)
-                .stream()
-                .map(this::convertToDto)
-                .collect(Collectors.toList());
+        List<Application> apps = applicationRepository.findByVendorId(vendorId);
+        return apps.stream().map(this::convertToDto).collect(Collectors.toList());
     }
 
     private ApplicationDto convertToDto(Application app) {
@@ -58,7 +54,6 @@ public class ApplicationService {
                 app.getApplicationData(),
                 app.getStatus(),
                 app.getSubmittedAt(),
-                app.getUpdatedAt()
-        );
+                app.getUpdatedAt());
     }
 }

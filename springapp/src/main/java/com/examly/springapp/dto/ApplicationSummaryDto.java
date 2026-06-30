@@ -10,7 +10,8 @@ import java.time.Instant;
 public record ApplicationSummaryDto(
     Long id,
     Long vendorId,
-    String vendorName, // More user-friendly than just the ID
+    String vendorName,
     ApplicationStatus status,
-    Instant submittedAt
+    Instant submittedAt,
+    String reviewerName // <-- This field was missing
 ) {}

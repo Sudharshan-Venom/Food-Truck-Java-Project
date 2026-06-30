@@ -4,7 +4,6 @@ import com.examly.springapp.dto.ApplicationDto;
 import com.examly.springapp.entity.User; // Import the User entity
 import com.examly.springapp.repository.UserRepository; // Import the UserRepository
 import com.examly.springapp.service.ApplicationService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -24,7 +23,6 @@ public class ApplicationController {
     private final ApplicationService applicationService;
     private final UserRepository userRepository; // Inject UserRepository
 
-    @Autowired
     public ApplicationController(ApplicationService applicationService, UserRepository userRepository) {
         this.applicationService = applicationService;
         this.userRepository = userRepository; // Assign in constructor

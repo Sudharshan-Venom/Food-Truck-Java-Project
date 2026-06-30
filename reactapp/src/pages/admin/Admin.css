@@ -1,0 +1,38 @@
+.admin-list-container {
+  background-color: var(--background-white);
+}
+.admin-list-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 1.5rem;
+}
+.table-wrapper {
+  overflow-x: auto;
+}
+.data-table.modern {
+  width: 100%;
+  border-collapse: collapse;
+}
+.data-table.modern th, .data-table.modern td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid #dee2e6;
+}
+.data-table.modern th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  background-color: #f8f9fa;
+}
+.data-table.modern td {
+  color: var(--text-dark);
+  font-size: 0.9rem;
+}
+.assign-select {
+  padding: 0.5rem;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  min-width: 150px;
+}

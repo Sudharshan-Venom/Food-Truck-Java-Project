@@ -25,6 +25,13 @@ public class ReviewerController {
         this.reviewerService = reviewerService;
     }
 
+      @GetMapping("/reviews/completed")
+    public ResponseEntity<Page<ApplicationDetailDto>> getCompletedReviews(Pageable pageable) {
+        UserDetailsImpl userDetails = (UserDetailsImpl) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        Page<ApplicationDetailDto> reviewsPage = reviewerService.getCompletedReviews(userDetails.getId(), pageable);
+        return ResponseEntity.ok(reviewsPage);
+    }
+
     @GetMapping("/assigned")
     public ResponseEntity<Page<ApplicationDetailDto>> getAssignedApplications(Pageable pageable) {
         UserDetailsImpl userDetails = (UserDetailsImpl) SecurityContextHolder.getContext().getAuthentication().getPrincipal();

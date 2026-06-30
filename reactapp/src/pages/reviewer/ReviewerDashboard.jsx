@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import AssignedApplications from './AssignedApplications';
-// We will create this component later if needed
-// import CompletedReviews from './CompletedReviews'; 
-import '../admin/AdminDashboard.css'; // Reusing the admin dashboard's CSS
+import CompletedReviews from './CompletedReviews';
+import './ReviewerDashboard.css'; // <-- ADD THIS LINE
 
 const ReviewerDashboard = () => {
     const [activeTab, setActiveTab] = useState('assigned');
@@ -11,8 +10,8 @@ const ReviewerDashboard = () => {
         switch (activeTab) {
             case 'assigned':
                 return <AssignedApplications />;
-            // case 'completed':
-            //     return <CompletedReviews />;
+            case 'completed':
+                return <CompletedReviews />; // This line was missing
             default:
                 return <AssignedApplications />;
         }
@@ -30,13 +29,12 @@ const ReviewerDashboard = () => {
                         >
                             Assigned Tasks
                         </button>
-                        {/* <button 
+                        <button 
                             onClick={() => setActiveTab('completed')} 
                             className={`tab-button ${activeTab === 'completed' ? 'active' : ''}`}
                         >
                             Completed Reviews
                         </button> 
-                        */}
                     </nav>
                 </div>
                 <div className="tab-content">

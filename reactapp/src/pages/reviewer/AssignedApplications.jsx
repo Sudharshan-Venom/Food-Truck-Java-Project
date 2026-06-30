@@ -19,15 +19,19 @@ const AssignedApplications = () => {
         loadAssignedApps();
     }, []);
 
-    const handleReviewSubmit = (appId, reviewData) => {
-        ReviewerService.submitReview(appId, reviewData)
-            .then(() => {
-                alert('Review submitted successfully!');
-                setSelectedApp(null);
-                loadAssignedApps();
-            })
-            .catch(err => alert('Failed to submit review.'));
-    };
+   const handleReviewSubmit = (appId, reviewData) => {
+    ReviewerService.submitReview(appId, reviewData)
+        .then(() => {
+            alert('Review submitted successfully!');
+            setSelectedApp(null);
+            // THIS IS THE CHANGE: Just reload the list.
+            loadAssignedApps(); 
+        })
+        .catch(err => alert('Failed to submit review.'));
+};
+    // In src/pages/reviewer/AssignedApplications.jsx
+
+
 
     if (isLoading) return <p className="loading-text">Loading assigned applications...</p>;
 

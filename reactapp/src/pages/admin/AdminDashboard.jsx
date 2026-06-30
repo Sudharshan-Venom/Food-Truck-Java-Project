@@ -1,21 +1,9 @@
 import React, { useState } from 'react';
-import ApplicationList from './ApplicationList';
-import RunningTrucksList from './RunningTrucksList';
-import './AdminDashboard.css'; // Import the new CSS file
+import AssignReviewer from './AssignReviewer';
+import AssignInspector from './AssignInspector';
 
 const AdminDashboard = () => {
-    const [activeTab, setActiveTab] = useState('applications');
-
-    const renderTabContent = () => {
-        switch (activeTab) {
-            case 'applications':
-                return <ApplicationList />;
-            case 'trucks':
-                return <RunningTrucksList />;
-            default:
-                return <ApplicationList />;
-        }
-    };
+    const [activeTab, setActiveTab] = useState('reviewer');
 
     return (
         <div>
@@ -24,21 +12,21 @@ const AdminDashboard = () => {
                 <div className="tab-nav-container">
                     <nav className="tab-nav">
                         <button
-                            onClick={() => setActiveTab('applications')}
-                            className={`tab-button ${activeTab === 'applications' ? 'active' : ''}`}
+                            onClick={() => setActiveTab('reviewer')}
+                            className={`tab-button ${activeTab === 'reviewer' ? 'active' : ''}`}
                         >
-                            Manage Applications
+                            Assign Reviewer
                         </button>
                         <button
-                            onClick={() => setActiveTab('trucks')}
-                            className={`tab-button ${activeTab === 'trucks' ? 'active' : ''}`}
+                            onClick={() => setActiveTab('inspector')}
+                            className={`tab-button ${activeTab === 'inspector' ? 'active' : ''}`}
                         >
-                            Running Food Trucks
+                            Assign Inspector
                         </button>
                     </nav>
                 </div>
                 <div className="tab-content">
-                    {renderTabContent()}
+                    {activeTab === 'reviewer' ? <AssignReviewer /> : <AssignInspector />}
                 </div>
             </div>
         </div>

@@ -18,17 +18,31 @@ public class InspectionAdminService {
         this.inspectionRepository = inspectionRepository;
     }
 
+    /**
+     * Finds all inspections in the system.
+     * @return A list of all inspections.
+     */
     @Transactional(readOnly = true)
     public List<Inspection> findAll() {
         return inspectionRepository.findAll();
     }
     
+    /**
+     * Saves a new inspection. In a real application, you would add more
+     * validation here before saving.
+     * @param inspection The inspection entity to save.
+     * @return The saved inspection entity.
+     */
     @Transactional
     public Inspection save(Inspection inspection) {
-        // In a real app, you would add validation here before saving
+        // You could add validation here to ensure the application and inspector exist
         return inspectionRepository.save(inspection);
     }
 
+    /**
+     * Deletes an inspection by its ID.
+     * @param id The ID of the inspection to delete.
+     */
     @Transactional
     public void deleteById(Long id) {
         if (!inspectionRepository.existsById(id)) {

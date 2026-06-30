@@ -11,6 +11,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
+import java.util.Arrays;
+import java.util.List;
 
 @Service
 public class ReviewerService {
@@ -45,6 +47,17 @@ public class ReviewerService {
         return assignmentPage.map(assignment -> convertToDetailDto(assignment.getApplication()));
     }
 
+      @Transactional(readOnly = true)
+    public Page<ApplicationDetailDto> getCompletedReviews(Long reviewerId, Pageable pageable) {
+        List<ApplicationStatus> completedStatuses = Arrays.asList(ApplicationStatus.APPROVED, ApplicationStatus.REJECTED);
+        Page<Assignment> assignmentPage = assignmentRepository.findByReviewerIdAndApplicationStatusIn(
+            reviewerId, 
+            completedStatuses, 
+            pageable
+        );
+        return assignmentPage.map(assignment -> convertToDetailDto(assignment.getApplication()));
+    }
+    
     @Transactional
     public void performReview(Long reviewerId, Long applicationId, ReviewActionRequest request) {
         assignmentRepository.findByApplicationIdAndReviewerId(applicationId, reviewerId)
